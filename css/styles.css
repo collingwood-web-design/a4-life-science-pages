@@ -1242,6 +1242,10 @@ p:last-child {
   border-radius: 2px;
 }
 
+.about-profile__content {
+  text-align: center;
+}
+
 .about-profile__content .section__title {
   margin-bottom: 0.35rem;
 }
@@ -1255,7 +1259,7 @@ p:last-child {
 }
 
 .about-profile__bio {
-  margin: 0 0 1rem;
+  margin: 0 auto 1rem;
   color: var(--color-text-muted);
   font-weight: 300;
   font-size: 1.02rem;
@@ -1265,6 +1269,17 @@ p:last-child {
 
 .about-profile__bio:last-child {
   margin-bottom: 0;
+}
+
+@media (min-width: 860px) {
+  .about-profile__content {
+    text-align: left;
+  }
+
+  .about-profile__bio {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 /* Contact */
