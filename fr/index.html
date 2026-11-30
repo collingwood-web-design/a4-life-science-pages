@@ -391,11 +391,11 @@
           <div class="contact-form__row">
             <label class="contact-form__field">
               <span>Prénom</span>
-              <input name="Prénom" type="text" autocomplete="given-name" required>
+              <input name="First Name" type="text" autocomplete="given-name" required>
             </label>
             <label class="contact-form__field">
               <span>Nom</span>
-              <input name="Nom" type="text" autocomplete="family-name" required>
+              <input name="Last Name" type="text" autocomplete="family-name" required>
             </label>
           </div>
 
@@ -405,14 +405,30 @@
               <input name="Email" type="email" autocomplete="email" required>
             </label>
             <label class="contact-form__field">
-              <span>Organisation</span>
-              <input name="Organisation" type="text" autocomplete="organization">
+              <span>Nom de l’entreprise</span>
+              <input name="Company Name" type="text" autocomplete="organization">
+            </label>
+          </div>
+
+          <div class="contact-form__row">
+            <label class="contact-form__field">
+              <span>Titre du poste</span>
+              <input name="Job Title" type="text" autocomplete="organization-title">
+            </label>
+            <label class="contact-form__field">
+              <span>Téléphone</span>
+              <input name="Phone" type="tel" autocomplete="tel">
             </label>
           </div>
 
           <label class="contact-form__field">
-            <span>Message</span>
-            <textarea name="Message" rows="5" required></textarea>
+            <span>Code postal</span>
+            <input name="Zip / Postal Code" type="text" autocomplete="postal-code">
+          </label>
+
+          <label class="contact-form__field">
+            <span>Comment pouvons-nous vous aider</span>
+            <textarea name="How May We Help You" rows="5" required></textarea>
           </label>
 
           <input
