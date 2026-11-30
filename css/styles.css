@@ -883,6 +883,21 @@ p:last-child {
   min-height: 100%;
 }
 
+.solution__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-highlight);
+  background: rgba(34, 122, 126, 0.12);
+  flex-shrink: 0;
+}
+
+.solution__icon svg {
+  display: block;
+}
+
 .solution h3 {
   font-size: 1.15rem;
   font-weight: 700;
