@@ -854,6 +854,10 @@ p:last-child {
   background: #fff;
 }
 
+.section__intro--solutions {
+  max-width: 48rem;
+}
+
 .solution-list {
   display: grid;
   gap: 1rem;
