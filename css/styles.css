@@ -1186,7 +1186,7 @@ p:last-child {
 .about-profile {
   display: grid;
   gap: clamp(1.75rem, 4vw, 2.75rem);
-  align-items: start;
+  align-items: center;
   max-width: 58rem;
   margin: 0 auto;
 }
@@ -1195,7 +1195,7 @@ p:last-child {
   .about-profile {
     grid-template-columns: minmax(10rem, 12.5rem) minmax(0, 1fr);
     gap: clamp(1.75rem, 4vw, 2.75rem);
-    align-items: start;
+    align-items: center;
   }
 }
 
@@ -1208,8 +1208,6 @@ p:last-child {
 @media (min-width: 860px) {
   .about-profile__media {
     margin: 0;
-    position: sticky;
-    top: 5.5rem;
   }
 }
 
