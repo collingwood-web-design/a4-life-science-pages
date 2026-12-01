@@ -1537,6 +1537,77 @@ p:last-child {
   opacity: 0.55;
 }
 
+/* 404 */
+.page-404 {
+  position: relative;
+  min-height: calc(100vh - 12rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6.5rem, 12vw, 8rem) 1.25rem clamp(3rem, 6vw, 4.5rem);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(34, 122, 126, 0.14), transparent 70%),
+    linear-gradient(180deg, #e8eeee 0%, #f0f0f0 45%, #f7f8f7 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.page-404__inner {
+  position: relative;
+  z-index: 1;
+  width: min(36rem, 100%);
+  margin: 0 auto;
+}
+
+.page-404 .eyebrow {
+  color: var(--color-highlight);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+}
+
+.page-404 .section__title {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 14ch;
+}
+
+.page-404__lede {
+  margin: 0 auto 1.75rem;
+  max-width: 32rem;
+  color: var(--color-text-muted);
+  font-weight: 300;
+  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.page-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.page-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  justify-content: center;
+  font-size: 0.92rem;
+}
+
+.page-404__links a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.page-404__links a:hover {
+  color: var(--color-highlight);
+  border-bottom-color: var(--color-highlight);
+}
+
 /* Legal / privacy pages — match About typography / colour language */
 .page-legal {
   padding: clamp(6.5rem, 12vw, 8rem) 0 clamp(3rem, 6vw, 4.5rem);
