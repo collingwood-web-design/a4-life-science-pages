@@ -39,25 +39,91 @@
   }
 
   const reveals = document.querySelectorAll(".reveal");
-
   if (reduceMotion) {
     reveals.forEach((el) => el.classList.add("is-visible"));
-    return;
+  } else if (reveals.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+    reveals.forEach((el) => observer.observe(el));
   }
 
-  if (!reveals.length) return;
+  const CONSENT_KEY = "a4-cookie-consent";
+  let stored = null;
+  try {
+    stored = localStorage.getItem(CONSENT_KEY);
+  } catch (e) {}
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+  if (!stored) {
+    const isFr = (document.documentElement.lang || "").toLowerCase().startsWith("fr");
+    const privacyLink = document.querySelector('.site-footer a[href*="privacy"]');
+    const privacyHref = privacyLink
+      ? privacyLink.getAttribute("href")
+      : isFr
+        ? "fr/privacy"
+        : "privacy";
+
+    const copy = isFr
+      ? {
+          text: "Nous utilisons des témoins et des technologies similaires pour faire fonctionner ce site et comprendre son utilisation. Consultez notre",
+          privacy: "politique de confidentialité",
+          accept: "Accepter",
+          decline: "Essentiel seulement",
         }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-  );
+      : {
+          text: "We use cookies and similar technologies to run this site and understand how it is used. See our",
+          privacy: "Privacy Policy",
+          accept: "Accept",
+          decline: "Essential only",
+        };
 
-  reveals.forEach((el) => observer.observe(el));
+    const banner = document.createElement("div");
+    banner.className = "cookie-consent";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-live", "polite");
+    banner.setAttribute("aria-label", isFr ? "Consentement aux témoins" : "Cookie consent");
+    banner.innerHTML =
+      '<div class="cookie-consent__inner">' +
+      '<p class="cookie-consent__text">' +
+      copy.text +
+      ' <a href="' +
+      privacyHref +
+      '">' +
+      copy.privacy +
+      "</a>.</p>" +
+      '<div class="cookie-consent__actions">' +
+      '<button type="button" class="btn cookie-consent__accept">' +
+      copy.accept +
+      "</button>" +
+      '<button type="button" class="btn btn--outline cookie-consent__decline">' +
+      copy.decline +
+      "</button>" +
+      "</div></div>";
+
+    const dismiss = (value) => {
+      try {
+        localStorage.setItem(CONSENT_KEY, value);
+      } catch (e) {}
+      banner.classList.add("is-leaving");
+      window.setTimeout(() => banner.remove(), 280);
+    };
+
+    banner.querySelector(".cookie-consent__accept").addEventListener("click", () => {
+      dismiss("accepted");
+    });
+    banner.querySelector(".cookie-consent__decline").addEventListener("click", () => {
+      dismiss("essential");
+    });
+
+    document.body.appendChild(banner);
+    window.requestAnimationFrame(() => banner.classList.add("is-visible"));
+  }
 })();
